@@ -90,11 +90,11 @@ parts:
           caption: Delivery & satisfaction
     notebooks:
       - label: Data quality audit
-        url: https://github.com/jorgepaulin/ecommerce-analytics/blob/main/notebooks/01_diagnostico_calidad.ipynb
+        url: https://github.com/jorgepaulin/ecommerce-analytics/blob/main/notebooks/01_data_quality.ipynb
       - label: ETL and data model
-        url: https://github.com/jorgepaulin/ecommerce-analytics/blob/main/notebooks/02_etl_modelo_datos.ipynb
+        url: https://github.com/jorgepaulin/ecommerce-analytics/blob/main/notebooks/02_etl_data_model.ipynb
       - label: Exploratory analysis and RFM
-        url: https://github.com/jorgepaulin/ecommerce-analytics/blob/main/notebooks/03_eda_clientes_rfm.ipynb
+        url: https://github.com/jorgepaulin/ecommerce-analytics/blob/main/notebooks/03_eda_customers_rfm.ipynb
 
   - id: predict
     name: Predict
@@ -132,9 +132,9 @@ parts:
       caption: "Health & beauty: actual weekly units and the 8-week forecast with its 80% range."
     notebooks:
       - label: Demand forecast
-        url: https://github.com/jorgepaulin/ecommerce-analytics/blob/main/notebooks/04_pronostico_demanda.ipynb
+        url: https://github.com/jorgepaulin/ecommerce-analytics/blob/main/notebooks/04_demand_forecast.ipynb
       - label: Bad review classifier
-        url: https://github.com/jorgepaulin/ecommerce-analytics/blob/main/notebooks/05_clasificador_resenas.ipynb
+        url: https://github.com/jorgepaulin/ecommerce-analytics/blob/main/notebooks/05_review_classifier.ipynb
 
   - id: optimize
     name: Optimize
@@ -184,7 +184,7 @@ parts:
       caption: "Computers & accessories: more safety stock pays off until about 99.7% of demand is served, then it only ties up cash."
     notebooks:
       - label: Inventory and budget optimization
-        url: https://github.com/jorgepaulin/ecommerce-analytics/blob/main/notebooks/06_optimizacion_inventario.ipynb
+        url: https://github.com/jorgepaulin/ecommerce-analytics/blob/main/notebooks/06_inventory_optimization.ipynb
 
 takeaways:
   title: What the business should do
