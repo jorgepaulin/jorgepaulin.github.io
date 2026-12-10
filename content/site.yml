@@ -9,8 +9,9 @@
 
 name: Jorge Paulín Salinas
 initials: JP
-photo: assets/img/photo.jpg      # déjalo vacío ("") para usar tus iniciales
+photo: assets/img/portrait.webp   # foto recortada sin fondo; déjalo vacío ("") para usar tus iniciales
 role: Strategic Analytics
+greeting: Hello, I'm Jorge.
 headline: I turn data into business decisions.
 summary: >-
   Industrial and Systems Engineer specialized in data and business analytics. I **diagnose** performance
@@ -18,6 +19,15 @@ summary: >-
   **optimize** profit-cost decisions with mathematical models.
 location: Based in France · Open to relocation
 availability: Authorized to work in France
+stats:                # cifras grandes de la portada
+  - value: +40%
+    label: ROI in mature markets at DiDi
+  - value: −30%
+    label: customer acquisition cost
+  - value: 100K
+    label: orders modeled end to end
+  - value: "3"
+    label: "languages: Spanish, English, French"
 cv: assets/CV_Jorge_Paulin_Salinas.pdf   # déjalo vacío ("") para ocultar el botón
 
 about:
@@ -28,12 +38,15 @@ about:
   pillars:
     - name: Diagnose
       text: Clean, model and visualize data to find where value is created and lost.
+      image: assets/img/dash-summary.png
       tools: [SQL, Tableau, Power BI, Looker]
     - name: Predict
       text: Forecast demand and anticipate risk with statistical and machine learning models.
+      image: assets/img/card-predict.png
       tools: [Python, scikit-learn, Time series, XGBoost]
     - name: Optimize
       text: Turn forecasts into decisions with simulation and linear programming.
+      image: assets/img/card-optimize.png
       tools: [Monte Carlo, Linear programming, Excel]
 
 skills:
@@ -101,7 +114,7 @@ projects:
     summary: >-
       100,000 real orders from a Brazilian marketplace. A full analytics solution for an online retailer,
       from cleaning the data to deciding how much stock to buy.
-    image: assets/img/orders_weekly.png
+    image: assets/img/dash-summary.png
     tags: [Diagnose, Predict, Optimize]
     result: +11.6% expected margin with the same budget
 

@@ -5,6 +5,7 @@
 # ─────────────────────────────────────────────────────────────
 
 title: "E-commerce analytics: from diagnosis to decisions"
+cover: assets/img/dash-summary.png
 subtitle: >-
   A complete analytics solution for an online retailer, built on 100,000 real orders from Olist,
   a Brazilian marketplace that connects small merchants with the country's largest online stores.
@@ -56,13 +57,17 @@ parts:
       - "**Sales are concentrated:** 18 of 74 categories make 80% of revenue, and São Paulo alone makes 38%."
       - "**Black Friday 2017** brought 63% more orders than October, a peak the supply chain must plan for."
     visual:
-      type: tableau
-      url: https://public.tableau.com/views/dashboard_ecommerce_1/DASHBOARD
-      image: ""      # opcional: captura del dashboard, ejemplo assets/img/dashboard.png
-      caption: Interactive Tableau dashboard with four views.
-    extra_image:
-      src: assets/img/orders_weekly.png
-      caption: Weekly orders, January 2017 to August 2018. Black Friday is the single largest week.
+      type: gallery
+      url: https://public.tableau.com/app/profile/jorge.paulin1221/viz/dashboard_ecommerce_1/DASHBOARD
+      images:
+        - src: assets/img/dash-summary.png
+          caption: Executive summary
+        - src: assets/img/dash-products.png
+          caption: Products
+        - src: assets/img/dash-customers.png
+          caption: Customers
+        - src: assets/img/dash-delivery.png
+          caption: Delivery & satisfaction
     notebooks:
       - label: Data quality audit
         url: https://github.com/jorgepaulin/ecommerce-analytics/blob/main/notebooks/01_diagnostico_calidad.ipynb
