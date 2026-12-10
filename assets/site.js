@@ -1,5 +1,9 @@
-/* Renders the pages from the YAML files in /content. You should not need to edit this file. */
-{
+/* Renders the pages from the YAML files in /content. You should not need to edit this file.
+   The same code runs in two places:
+   - tools/build.js (Node) writes the finished HTML into index.html and the project pages, so search engines,
+     AI tools and link previews can read them without running JavaScript;
+   - the browser, which only re-renders if the YAML changed after the last build. */
+(function () {
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // **bold** and [text](url) inside content text
 const fmt = s => esc(s)
@@ -11,25 +15,10 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-
 const ext = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const out = (url, label, cls = 'btn ghost') => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ${ext}</a>`;
 
-async function load(path) {
-  const r = await fetch(path, { cache: 'no-cache' });
-  if (!r.ok) throw new Error(`${path}: ${r.status}`);
-  return jsyaml.load(await r.text());
-}
-function fail(el, e) {
-  el.innerHTML = `<div class="wrap loading">Something went wrong loading this page.<br><small>${esc(e.message)}</small></div>`;
-  console.error(e);
-}
-function chrome(site) {
-  const [first, ...rest] = String(site.name).split(' ');
-  document.querySelector('.brand').innerHTML = `${esc(first)} ${esc(rest.join(' '))}<i>.</i>`;
-  const n = document.querySelector('.nav');
-  const on = () => n.classList.toggle('scrolled', scrollY > 8);
-  addEventListener('scroll', on, { passive: true }); on();
-}
-function footer(site, right) {
-  document.getElementById('foot').innerHTML = `<div class="wrap"><span>© ${new Date().getFullYear()} ${esc(site.name)}</span><span>${right}</span></div>`;
-}
+// Short fingerprint of the YAML text, to know whether the built HTML is up to date.
+const hashText = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h.toString(36); };
+const brandHtml = site => { const [first, ...rest] = String(site.name).split(' '); return `${esc(first)} ${esc(rest.join(' '))}<i>.</i>`; };
+const footHtml = (site, right) => `<div class="wrap"><span>© ${new Date().getFullYear()} ${esc(site.name)}</span><span>${right}</span></div>`;
 // "Hello, I'm Jorge." -> two lines, last word in accent
 function greeting(g) {
   const parts = String(g).split(/,\s*/);
@@ -42,14 +31,9 @@ function greeting(g) {
 const accentAfterColon = t => { const i = String(t).indexOf(':'); return i < 0 ? esc(t) : `${esc(t.slice(0, i + 1))} <em>${esc(t.slice(i + 1).trim())}</em>`; };
 
 /* ───────── home page ───────── */
-async function home() {
-  const root = document.getElementById('app');
-  let d;
-  try { d = await load('content/site.yml'); } catch (e) { return fail(root, e); }
-  document.title = `${d.name} · ${d.role}`;
-  chrome(d);
+function homeHtml(d) {
   const c = d.contact || {};
-  root.innerHTML = `
+  const main = `
   <header class="hero" id="top"><div class="wrap">
     <div class="meta rise"><span><span class="dot"></span><b>${esc(d.role)}</b></span><span>${esc(d.location)}</span>${d.availability ? `<span>${esc(d.availability)}</span>` : ''}</div>
     <div class="stage">
@@ -104,17 +88,11 @@ async function home() {
   <section class="band dark ember contact" id="contact"><div class="wrap">
     <h2>${accentAfterSpace(c.title)}</h2>
     <p class="lead">${fmt(c.text)}</p>
-    ${c.email ? `<div class="mail"><a class="big" href="mailto:${esc(c.email)}">${esc(c.email)}</a><button type="button" id="copy">Copy email</button></div>` : ''}
+    ${c.email ? `<div class="mail"><a class="big" href="mailto:${esc(c.email)}">${esc(c.email)}</a><button type="button" id="copy" data-email="${esc(c.email)}">Copy email</button></div>` : ''}
     <div class="socials">${c.linkedin ? out(c.linkedin, 'LinkedIn') : ''}${c.github ? out(c.github, 'GitHub') : ''}${d.cv ? out(d.cv, 'CV') : ''}</div>
   </div></section>`;
-  footer(d, d.interests ? 'Outside work: ' + esc(d.interests) : '');
-  const b = document.getElementById('copy');
-  if (b) b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(c.email); b.textContent = 'Copied'; }
-    catch { b.textContent = 'Select it to copy'; }
-    setTimeout(() => b.textContent = 'Copy email', 2200);
-  });
-  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+  return { title: `${d.name} · ${d.role}`, brand: brandHtml(d), main,
+           foot: footHtml(d, d.interests ? 'Outside work: ' + esc(d.interests) : '') };
 }
 // "Let's work together" -> last word in accent
 function accentAfterSpace(t) { const w = String(t || '').split(' '); const l = w.pop(); return `${esc(w.join(' '))} <em>${esc(l)}</em>`; }
@@ -133,14 +111,8 @@ function visual(s) {
   return `<div class="${s.bars ? 'vis-grid' : ''}">${figure(v.src, v.caption)}${s.bars ? bars(s.bars) : ''}</div>`;
 }
 
-async function project() {
-  const root = document.getElementById('app');
-  const id = document.body.dataset.project;
-  let p, site;
-  try { [p, site] = await Promise.all([load(`content/projects/${id}.yml`), load('content/site.yml')]); } catch (e) { return fail(root, e); }
-  document.title = `${p.title} · ${site.name}`;
-  chrome(site);
-  root.innerHTML = `
+function projectHtml(p, site) {
+  const main = `
   <header class="p-hero dark ember"><div class="wrap">
     <a class="back" href="index.html#projects">← All projects</a>
     <h1 class="rise">${accentAfterColon(p.title)}</h1>
@@ -187,7 +159,28 @@ async function project() {
     <div class="btns" style="margin-top:32px"><a class="btn acc" href="index.html#contact">Get in touch ${arrow}</a><a class="btn ghost" href="index.html#projects">Back to projects</a></div>
   </div></section>
   <div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Dashboard image"><button type="button">Close</button><img alt=""></div>`;
-  footer(site, '<a href="index.html">Home</a>');
+  return { title: `${p.title} · ${site.name}`, brand: brandHtml(site), main,
+           foot: footHtml(site, '<a href="index.html">Home</a>') };
+}
+
+const render = { hashText, home: homeHtml, project: projectHtml, plain: s => String(s ?? '').replace(/\*\*(.+?)\*\*/g, '$1').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1') };
+if (typeof module !== 'undefined' && module.exports) { module.exports = render; return; }
+
+/* ───────── browser: interactions ───────── */
+function enhanceCommon() {
+  const n = document.querySelector('.nav');
+  const on = () => n.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', on, { passive: true }); on();
+}
+function enhanceHome() {
+  const b = document.getElementById('copy');
+  if (b) b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.email); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select it to copy'; }
+    setTimeout(() => b.textContent = 'Copy email', 2200);
+  });
+}
+function enhanceProject() {
 
   const lb = document.getElementById('lb'), lbi = lb.querySelector('img');
   const close = () => lb.classList.remove('open');
@@ -202,5 +195,33 @@ async function project() {
   document.querySelectorAll('.part, #takeaways').forEach(s => spy.observe(s));
 }
 
-window.addEventListener('DOMContentLoaded', () => (document.body.dataset.project ? project : home)());
+
+async function start() {
+  const app = document.getElementById('app');
+  const id = document.body.dataset.project;
+  const paths = id ? [`content/projects/${id}.yml`, 'content/site.yml'] : ['content/site.yml'];
+  try {
+    const texts = await Promise.all(paths.map(async path => {
+      const r = await fetch(path, { cache: 'no-cache' });
+      if (!r.ok) throw new Error(`${path}: ${r.status}`);
+      return r.text();
+    }));
+    // The HTML was built from these same files: keep it as it is.
+    if (app.dataset.hash !== hashText(texts.join('\n'))) {
+      const data = texts.map(t => jsyaml.load(t));
+      const page = id ? projectHtml(data[0], data[1]) : homeHtml(data[0]);
+      document.title = page.title;
+      document.querySelector('.brand').innerHTML = page.brand;
+      app.innerHTML = page.main;
+      document.getElementById('foot').innerHTML = page.foot;
+      if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+    }
+  } catch (e) {
+    console.error(e);
+    if (!app.dataset.hash) app.innerHTML = `<div class="wrap loading">Something went wrong loading this page.<br><small>${esc(e.message)}</small></div>`;
+  }
+  enhanceCommon();
+  (id ? enhanceProject : enhanceHome)();
 }
+window.addEventListener('DOMContentLoaded', start);
+})();

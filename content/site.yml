@@ -8,6 +8,8 @@
 # ─────────────────────────────────────────────────────────────
 
 name: Jorge Paulín Salinas
+url: https://jorgepaulin.github.io   # dirección de tu página
+share_image: assets/img/og-home.png   # imagen que aparece al compartir el link (1200x630)
 initials: JP
 photo: assets/img/portrait.jpg   # foto cuadrada (se muestra en círculo); déjalo vacío ("") para usar tus iniciales
 role: Strategic Analytics

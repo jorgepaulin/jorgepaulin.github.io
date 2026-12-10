@@ -16,7 +16,10 @@ Todo el texto de la página vive en dos archivos. No hace falta tocar nada más.
 1. Abre el archivo en GitHub y haz clic en el lápiz ✏️ (arriba a la derecha).
 2. Cambia el texto que va **después de los dos puntos**. No borres los espacios del inicio de cada línea.
 3. Abajo, haz clic en **Commit changes**.
-4. En uno o dos minutos la página se actualiza sola.
+4. En dos o tres minutos la página se actualiza sola. GitHub vuelve a armar las páginas (`index.html` y las de
+   cada proyecto) para que Google, LinkedIn y las herramientas de IA lean siempre la versión nueva.
+
+> No edites `index.html` ni `ecommerce.html` a mano: se generan solos a partir de los archivos de `content/`.
 
 **Reglas de escritura:**
 
@@ -30,12 +33,19 @@ Todo el texto de la página vive en dos archivos. No hace falta tocar nada más.
 2. Clic en **Add file → Upload files**, sube el archivo nuevo y haz clic en **Commit changes**.
 3. En `content/site.yml`, cambia el nombre en `photo:` o en `cv:` por el del archivo nuevo.
 
+## Imagen al compartir el link
+
+Cuando pegas tu link en LinkedIn o WhatsApp aparece una tarjeta con imagen. Las imágenes son
+`assets/img/og-home.png` (página principal) y `assets/img/og-ecommerce.png` (proyecto), de 1200 × 630 píxeles.
+Para cambiarlas, sube otra imagen de ese tamaño y pon su nombre en `share_image:` del archivo de contenido.
+
 ## Cómo agregar un proyecto nuevo
 
 1. Copia `content/projects/ecommerce.yml` con otro nombre, por ejemplo `hoteles.yml`, y cambia su texto.
-2. Copia `ecommerce.html` como `hoteles.html` y cambia `data-project="ecommerce"` por `data-project="hoteles"`.
-3. En `content/site.yml`, agrega el proyecto en la lista `projects` con `id: hoteles`.
+2. En `content/site.yml`, agrega el proyecto en la lista `projects` con `id: hoteles`.
+3. GitHub crea solo la página `hoteles.html`.
 
 ## Ver la página en tu computadora (opcional)
 
-En esta carpeta: `python -m http.server` y abre http://localhost:8000
+En esta carpeta: `node tools/build.js` (vuelve a armar las páginas), luego `python -m http.server`
+y abre http://localhost:8000
