@@ -213,12 +213,26 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .lightbox.open{display:grid}
 .lightbox img{max-height:86vh;width:auto;border-radius:10px}
 .lightbox button{position:absolute;top:16px;right:16px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#fff;font:500 15px var(--f-b);cursor:pointer}
+.deliv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.dv{display:flex;flex-direction:column;background:var(--paper);border-radius:var(--r);overflow:hidden;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.dv:hover{transform:translateY(-4px);box-shadow:0 30px 60px -36px rgba(12,12,12,.5)}
+.dv-pic{aspect-ratio:16/10;background:var(--dark);overflow:hidden;display:grid;place-items:center}
+.dv-pic img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .6s}
+.dv:hover .dv-pic img{transform:scale(1.04)}
+.dv-pic.code{background:radial-gradient(80% 80% at 20% 100%,rgba(35,80,224,.6),transparent 65%),var(--dark)}
+.dv-pic.code span{font-family:var(--f-d);font-size:88px;letter-spacing:-.04em;color:#fff}
+.dv-body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.dv-body small{font-size:13.5px;color:var(--muted)}
+.dv-body h3{font-size:30px;letter-spacing:-.035em}
+.dv-body p{color:var(--muted);font-size:15.5px;margin:0 0 6px}
+.dv-body .btn{margin-top:auto;align-self:flex-start;min-height:44px;padding:0 18px;font-size:14.5px}
+.dv:hover .btn{background:var(--ink);color:#fff}
 .loading{padding:30vh 0;text-align:center;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 @media (max-width:980px){
   .nav ul li:not(:last-child){display:none}
-  .stage,.head,.proj,.vis-grid,.cols,.job,.p-top{grid-template-columns:minmax(0,1fr)}
+  .stage,.head,.proj,.vis-grid,.cols,.job,.p-top,.deliv{grid-template-columns:minmax(0,1fr)}
   .pillars{grid-template-columns:minmax(0,1fr)}
   .portrait{padding:8px 0 32px;justify-items:start}
   .portrait img,.portrait .initials,.portrait::before{width:min(62%,300px)}

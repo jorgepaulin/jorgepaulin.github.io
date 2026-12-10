@@ -30,6 +30,26 @@ highlights:
   - value: +11.6%
     label: expected margin from the same purchase budget
 
+deliverables:            # tarjetas de entregables (aparecen debajo de las cifras principales)
+  - name: Interactive dashboard
+    kind: Tableau Public · 4 views
+    text: Executive summary, products, customers and delivery, with filters by date, category and state.
+    image: assets/img/dash-summary.png
+    url: https://public.tableau.com/app/profile/jorge.paulin1221/viz/dashboard_ecommerce_1/DASHBOARD
+    action: Open dashboard
+  - name: Insights presentation
+    kind: PDF · 12 slides
+    text: The full story in 12 slides, from the business question to four recommendations.
+    image: assets/img/deck-cover.jpg
+    url: assets/Ecommerce_Analytics_Presentation.pdf
+    action: View presentation
+  - name: Code and notebooks
+    kind: GitHub · Python and SQL
+    text: Six notebooks, the SQL data model and the forecasting and optimization code, ready to reproduce.
+    image: ""
+    url: https://github.com/jorgepaulin/ecommerce-analytics
+    action: View code
+
 question:
   quote: >-
     "I sell online, but I don't know which products really pay off, how much I will sell next month,

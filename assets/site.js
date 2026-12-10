@@ -154,12 +154,19 @@ async function project() {
 
   <div class="wrap"><div class="hl">${p.highlights.map(h => `<div><b>${esc(h.value)}</b><span>${fmt(h.label)}</span></div>`).join('')}</div></div>
 
+  ${p.deliverables ? `<section class="band" id="deliverables" style="padding-bottom:0"><div class="wrap">
+    <div class="head"><h2>Deliverables</h2><p>Everything this project produced, ready to open.</p></div>
+    <div class="deliv">${p.deliverables.map(x => `<a class="dv" href="${esc(x.url)}" target="_blank" rel="noopener">
+      <div class="dv-pic${x.image ? '' : ' code'}">${x.image ? `<img src="${esc(x.image)}" alt="${esc(x.name)} preview" loading="lazy">` : `<span>&lt;/&gt;</span>`}</div>
+      <div class="dv-body"><small>${esc(x.kind)}</small><h3>${esc(x.name)}</h3><p>${fmt(x.text)}</p><span class="btn ghost">${esc(x.action)} ${ext}</span></div></a>`).join('')}</div>
+  </div></section>` : ''}
+
   <section class="band"><div class="wrap"><div class="head" style="border:0;padding:0;margin:0;align-items:start">
     <h2>The question</h2>
     <div><p class="quote">${esc(p.question.quote)}</p><p class="muted">${fmt(p.question.text)}</p></div>
   </div></div></section>
 
-  <nav class="steps" aria-label="Project parts"><div class="wrap">${p.parts.map(s => `<a href="#${esc(s.id)}" data-id="${esc(s.id)}">${esc(s.name)}</a>`).join('')}<a href="#takeaways" data-id="takeaways">Recommendations</a></div></nav>
+  <nav class="steps" aria-label="Project parts"><div class="wrap">${p.parts.map(s => `<a href="#${esc(s.id)}" data-id="${esc(s.id)}">${esc(s.name)}</a>`).join('')}<a href="#takeaways" data-id="takeaways">Recommendations</a>${p.deliverables ? '<a href="#deliverables">Deliverables</a>' : ''}</div></nav>
 
   ${p.parts.map(s => `<section class="part" id="${esc(s.id)}"><div class="wrap">
     <p class="part-word">${esc(s.name)}<span>.</span></p>
