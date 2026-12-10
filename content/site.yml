@@ -1,0 +1,117 @@
+# ─────────────────────────────────────────────────────────────
+#  CONTENIDO DE TU PÁGINA
+#  Edita solo el texto que va después de los dos puntos.
+#  - Respeta los espacios al inicio de cada línea.
+#  - Para poner algo en negritas: **así**
+#  - Para un link: [texto](https://...)
+#  - Si un texto lleva dos puntos ( : ), ponlo entre comillas.
+# ─────────────────────────────────────────────────────────────
+
+name: Jorge Paulín Salinas
+initials: JP
+photo: assets/img/photo.jpg      # déjalo vacío ("") para usar tus iniciales
+role: Strategic Analytics
+headline: I turn data into business decisions.
+summary: >-
+  Industrial and Systems Engineer specialized in data and business analytics. I **diagnose** performance
+  with dashboards and descriptive analytics, **predict** what comes next with data science, and
+  **optimize** profit-cost decisions with mathematical models.
+location: Based in France · Open to relocation
+availability: Authorized to work in France
+cv: assets/CV_Jorge_Paulin_Salinas.pdf   # déjalo vacío ("") para ocultar el botón
+
+about:
+  intro: >-
+    I like problems where the answer changes what a business does on Monday morning. My background mixes
+    growth analytics at a global tech company, BI for a venture capital network and corporate finance,
+    so I am comfortable moving from a SQL query to a recommendation for leadership.
+  pillars:
+    - name: Diagnose
+      text: Clean, model and visualize data to find where value is created and lost.
+      tools: [SQL, Tableau, Power BI, Looker]
+    - name: Predict
+      text: Forecast demand and anticipate risk with statistical and machine learning models.
+      tools: [Python, scikit-learn, Time series, XGBoost]
+    - name: Optimize
+      text: Turn forecasts into decisions with simulation and linear programming.
+      tools: [Monte Carlo, Linear programming, Excel]
+
+skills:
+  - group: Programming
+    items: [Python, SQL, Data Science & ML]
+  - group: Software
+    items: [Tableau, Power BI, Looker, BigQuery, Fivetran, Excel, MySQL, Minitab]
+  - group: Languages
+    items: [Spanish (native), English (native), French (intermediate)]
+
+experience:
+  - company: DiDi
+    about: Global tech leader in mobility, fintech and food delivery
+    role: Growth Intern
+    dates: Oct 2025 – Aug 2026
+    metrics:
+      - value: +40%
+        label: ROI in mature markets
+      - value: −30%
+        label: customer acquisition cost
+    points:
+      - "**Dynamic churn targeting:** built a behavioral segmentation model from individual usage frequency (SQL, Python) that replaced a static 28-day churn rule and stopped spending on users who return on their own."
+      - "**Investment optimization:** found a non-linear relationship between investment and new users and proposed a reallocation that raised ROI by 40% in mature markets and cut CAC by 30%."
+      - "**A/B testing:** designed experiments on incentive elasticity to find the sweet spot between incremental CAC and volume, with tailored recommendations for mature and aggressive-growth cities."
+  - company: Endeavor
+    about: Community for high-impact entrepreneurship and venture capital
+    role: Data Intern (part-time)
+    dates: Oct 2025 – Aug 2026
+    metrics:
+      - value: ~2 h
+        label: of manual reporting saved per week
+    points:
+      - "**End-to-end BI:** built and deployed a 4-page Looker dashboard on BigQuery that consolidates Instagram, YouTube, Google Analytics and Meta to track brand impact across the portfolio."
+      - "**Analytical tools in Excel:** built custom tools to clean and process complex datasets, streamlining reporting and improving accuracy."
+      - "**Data validation:** cross-checked internal and external records across every source, reaching 100% consistency before final reporting."
+  - company: IBCE
+    about: Business management and strategic administration firm
+    role: Financial Analyst Intern
+    dates: Jul 2024 – Jul 2025
+    metrics:
+      - value: "9"
+        label: companies' cash flow analyzed monthly
+      - value: $66M MXN
+        label: in credit obligations modeled
+    points:
+      - "**Cash flow analysis:** tracked monthly cash flow across 9 high-liquidity companies to detect surplus and deficit patterns."
+      - "**Financial modeling:** modeled loan feasibility and tax-payment strategies against projected cash flow, and coordinated intercompany debt allocation (a $10M MXN balance against $66M MXN in credit obligations)."
+      - "**Reporting:** built financial reports and dashboards and explained scenarios to company leaders to support strategic decisions."
+
+education:
+  - school: Rennes School of Business
+    place: Rennes, France
+    degree: MSc in Data & Business Analytics
+    dates: Sep 2026 – Apr 2027
+    note: Academic partnership with Tecnológico de Monterrey.
+  - school: Tecnológico de Monterrey
+    place: Mexico City, Campus Santa Fe
+    degree: B.Sc. in Industrial and Systems Engineering
+    dates: Aug 2023 – Apr 2027
+    note: "Relevant coursework: Statistical Data Analysis, Intermediate Mathematical Modeling, Data Visualization for Decision-Making, Organizational Process Optimization."
+
+projects:
+  - id: ecommerce          # debe coincidir con el archivo content/projects/ecommerce.yml
+    title: "E-commerce analytics: from diagnosis to decisions"
+    summary: >-
+      100,000 real orders from a Brazilian marketplace. A full analytics solution for an online retailer,
+      from cleaning the data to deciding how much stock to buy.
+    image: assets/img/orders_weekly.png
+    tags: [Diagnose, Predict, Optimize]
+    result: +11.6% expected margin with the same budget
+
+contact:
+  title: Let's work together
+  text: >-
+    Open to analytics roles in fast-paced, data-driven companies, and to projects with businesses that want
+    to make better decisions with their data.
+  email: jpsalinas.jorge@gmail.com
+  linkedin: https://www.linkedin.com/in/jorge-paul%C3%ADn-salinas
+  github: https://github.com/jorgepaulin
+
+interests: Traveling, contact sports, philosophy and psychology, chess.

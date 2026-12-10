@@ -1,0 +1,174 @@
+# ─────────────────────────────────────────────────────────────
+#  PÁGINA DEL PROYECTO E-COMMERCE
+#  Mismas reglas que content/site.yml: edita el texto después de los dos puntos,
+#  **negritas**, [link](https://...), y comillas si el texto lleva dos puntos.
+# ─────────────────────────────────────────────────────────────
+
+title: "E-commerce analytics: from diagnosis to decisions"
+subtitle: >-
+  A complete analytics solution for an online retailer, built on 100,000 real orders from Olist,
+  a Brazilian marketplace that connects small merchants with the country's largest online stores.
+facts:
+  - label: Data
+    value: 99,441 orders · 8 tables · 2016–2018
+  - label: Scope
+    value: End to end, from raw data to recommendations
+  - label: Tools
+    value: SQL (DuckDB), Python, Tableau, scikit-learn, SciPy
+links:
+  - label: Interactive dashboard
+    url: https://public.tableau.com/app/profile/jorge.paulin1221/viz/dashboard_ecommerce_1/DASHBOARD
+  - label: Code on GitHub
+    url: https://github.com/jorgepaulin/ecommerce-analytics
+
+highlights:
+  - value: 63%
+    label: of late orders get a 1–2 star review, vs 9.5% on time
+  - value: 3.8×
+    label: more bad reviews caught by checking the riskiest 10% of orders
+  - value: +11.6%
+    label: expected margin from the same purchase budget
+
+question:
+  quote: >-
+    "I sell online, but I don't know which products really pay off, how much I will sell next month,
+    or how much stock to buy without running out or tying up cash."
+  text: >-
+    This is the question almost every online retailer asks. I answered it in three steps, each one
+    feeding the next: understand what happened, anticipate what will happen, and decide what to do.
+
+parts:
+  - id: diagnose
+    name: Diagnose
+    question: Where is revenue made, and where is it lost?
+    goal: >-
+      Turn eight raw, messy tables into one reliable source of truth, and find what drives sales,
+      delays and customer dissatisfaction.
+    did:
+      - "Audited data quality and wrote **10 documented cleaning rules** (duplicates, missing dates, orders without items, multi-payment orders)."
+      - "Built a **star schema** in SQL: one table of orders and one of items, surrounded by customers, products, sellers and dates."
+      - "Segmented 96,096 customers with **RFM analysis** (recency, frequency, monetary value)."
+      - "Designed a **4-view Tableau dashboard**: executive summary, products, customers and delivery."
+    tools: [SQL, DuckDB, pandas, Tableau]
+    findings:
+      - "**Delays destroy ratings:** 63% of late orders get 1 or 2 stars, against 9.5% of orders delivered on time."
+      - "**Almost nobody comes back:** only 3.1% of customers bought more than once, so growth depends on acquisition."
+      - "**Sales are concentrated:** 18 of 74 categories make 80% of revenue, and São Paulo alone makes 38%."
+      - "**Black Friday 2017** brought 63% more orders than October, a peak the supply chain must plan for."
+    visual:
+      type: tableau
+      url: https://public.tableau.com/views/dashboard_ecommerce_1/DASHBOARD
+      image: ""      # opcional: captura del dashboard, ejemplo assets/img/dashboard.png
+      caption: Interactive Tableau dashboard with four views.
+    extra_image:
+      src: assets/img/orders_weekly.png
+      caption: Weekly orders, January 2017 to August 2018. Black Friday is the single largest week.
+    notebooks:
+      - label: Data quality audit
+        url: https://github.com/jorgepaulin/ecommerce-analytics/blob/main/notebooks/01_diagnostico_calidad.ipynb
+      - label: ETL and data model
+        url: https://github.com/jorgepaulin/ecommerce-analytics/blob/main/notebooks/02_etl_modelo_datos.ipynb
+      - label: Exploratory analysis and RFM
+        url: https://github.com/jorgepaulin/ecommerce-analytics/blob/main/notebooks/03_eda_clientes_rfm.ipynb
+
+  - id: predict
+    name: Predict
+    question: How much will we sell, and which orders will go wrong?
+    goal: >-
+      Forecast weekly demand for the 10 largest categories, and flag orders likely to receive a bad
+      review before the customer writes it.
+    did:
+      - "Compared **5 forecasting models** (4-week average, Holt-Winters, SARIMA, Prophet with holidays, LightGBM) with a rolling backtest: 3 rounds of 8 weeks each."
+      - "Compared **5 classifiers** (logistic regression, KNN, decision tree, random forest, XGBoost) trained on past orders and tested on later ones, as in real use."
+      - "Explained the predictions with **SHAP values** and a readable decision tree."
+    tools: [Python, statsmodels, Prophet, LightGBM, scikit-learn, XGBoost, SHAP]
+    bars:
+      title: Forecast error by model (WAPE, lower is better)
+      unit: "%"
+      items:
+        - label: SARIMA
+          value: 24.4
+          best: true
+        - label: 4-week average
+          value: 24.8
+        - label: LightGBM
+          value: 26.4
+        - label: Holt-Winters
+          value: 26.8
+        - label: Prophet
+          value: 28.3
+    findings:
+      - "**Simple can be enough:** SARIMA wins with 24% error, but a plain 4-week average is almost as good. With less than two years of history, complexity adds little, which is a useful message for a small business."
+      - "**Bad reviews are predictable:** the random forest ranks orders by risk. Checking the riskiest 10% catches 38% of all bad reviews, 3.8 times better than checking at random."
+      - "**Delay is the main driver:** the first split of the tree is whether the order arrives more than 1.5 days late."
+    visual:
+      type: image
+      src: assets/img/forecast_example.png
+      caption: "Health & beauty: actual weekly units and the 8-week forecast with its 80% range."
+    notebooks:
+      - label: Demand forecast
+        url: https://github.com/jorgepaulin/ecommerce-analytics/blob/main/notebooks/04_pronostico_demanda.ipynb
+      - label: Bad review classifier
+        url: https://github.com/jorgepaulin/ecommerce-analytics/blob/main/notebooks/05_clasificador_resenas.ipynb
+
+  - id: optimize
+    name: Optimize
+    question: How much stock should we buy, and where should the money go?
+    goal: >-
+      Use the forecast and its uncertainty to set an inventory policy per category, and split a limited
+      monthly budget and warehouse to earn the most margin.
+    did:
+      - "**Monte Carlo simulation:** tested 100 reorder policies per category, each over 1,000 simulated years of demand, and compared them with the textbook formula and a common rule of thumb."
+      - "**Stochastic linear program:** decided how many units to buy per category with a budget of 250,000 BRL and 30 m³ of space, over 300 demand scenarios."
+      - "**Sensitivity analysis:** changed budget, space, margins and demand by ±25% to test how robust the plan is."
+    tools: [Python, NumPy, SciPy (HiGHS), Monte Carlo, Linear programming]
+    bars:
+      title: Share of next month's demand the optimal plan buys
+      unit: "%"
+      items:
+        - label: Watches & gifts
+          value: 100
+          best: true
+        - label: Health & beauty
+          value: 100
+          best: true
+        - label: Bed, bath & table
+          value: 94
+        - label: Housewares
+          value: 92
+        - label: Sports & leisure
+          value: 88
+        - label: Furniture & decor
+          value: 88
+        - label: Auto
+          value: 34
+        - label: Computers
+          value: 0
+        - label: Telephony
+          value: 0
+        - label: Garden tools
+          value: 0
+    findings:
+      - "**Same money, more margin:** the optimized plan earns 11.6% more expected margin than splitting the budget in proportion to sales."
+      - "**What to drop first:** low-margin categories (computers, telephony) and bulky ones (garden tools). High-margin categories are always fully stocked."
+      - "**Running out costs more than holding stock:** with 25–50% margins the best policy serves about 99.8% of demand. Ordering without safety stock, common in small businesses, leaves 1.5% of yearly margin on the table."
+      - "**Where to invest:** each extra BRL of budget returns about 0.37 BRL of margin a month. Budget is the main constraint, ahead of space."
+    visual:
+      type: image
+      src: assets/img/inventory_tradeoff.png
+      caption: "Computers & accessories: more safety stock pays off until about 99.7% of demand is served, then it only ties up cash."
+    notebooks:
+      - label: Inventory and budget optimization
+        url: https://github.com/jorgepaulin/ecommerce-analytics/blob/main/notebooks/06_optimizacion_inventario.ipynb
+
+takeaways:
+  title: What the business should do
+  items:
+    - "**Fix delivery first.** Late orders are the main cause of bad reviews, especially in the Northeast. Prioritize carriers and promised dates there."
+    - "**Act before the review.** Use the risk score to contact the riskiest 10% of orders proactively."
+    - "**Keep forecasting simple.** Update it weekly, and invest in more history before more complex models."
+    - "**Buy with a model, not by habit.** Allocate the purchase budget by margin per BRL and per m³, and aim for about 99% service in high-margin categories."
+
+assumptions: >-
+  The dataset has no costs or inventory. Margins (25–50% by category), holding cost (22% a year), order cost
+  (150 BRL) and lead time (2 weeks) are stated assumptions, tested with a sensitivity analysis.
