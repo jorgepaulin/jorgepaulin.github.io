@@ -88,7 +88,7 @@ async function home() {
 
   <section class="band" id="education"><div class="wrap">
     <div class="head"><h2>Education</h2><p>Engineering foundations in modeling and optimization, specialized in data and business analytics.</p></div>
-    <div class="edu">${d.education.map(e => `<div class="card"><div class="when">${esc(e.dates)} · ${esc(e.place)}</div><h3>${esc(e.school)}</h3><div class="deg">${esc(e.degree)}</div><p>${fmt(e.note)}</p></div>`).join('')}</div>
+    <div class="edu">${d.education.map(e => `<div class="card">${e.logo ? `<div class="logo"><img src="${esc(e.logo)}" alt="${esc(e.school)} logo"></div>` : ''}<div><div class="when">${esc(e.dates)} · ${esc(e.place)}</div><h3>${esc(e.school)}</h3><div class="deg">${esc(e.degree)}</div><p>${fmt(e.note)}</p></div></div>`).join('')}</div>
   </div></section>
 
   <section class="band" id="projects" style="padding-top:0"><div class="wrap">

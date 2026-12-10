@@ -9,7 +9,7 @@
 
 name: Jorge Paulín Salinas
 initials: JP
-photo: assets/img/portrait.webp   # foto recortada sin fondo; déjalo vacío ("") para usar tus iniciales
+photo: assets/img/portrait.jpg   # foto cuadrada (se muestra en círculo); déjalo vacío ("") para usar tus iniciales
 role: Strategic Analytics
 greeting: Hello, I'm Jorge.
 headline: I turn data into business decisions.
@@ -32,9 +32,8 @@ cv: assets/CV_Jorge_Paulin_Salinas.pdf   # déjalo vacío ("") para ocultar el b
 
 about:
   intro: >-
-    I like problems where the answer changes what a business does on Monday morning. My background mixes
-    growth analytics at a global tech company, BI for a venture capital network and corporate finance,
-    so I am comfortable moving from a SQL query to a recommendation for leadership.
+    I like problems where the answer changes what a business does on Monday morning. Growth analytics,
+    BI and corporate finance taught me to go from a SQL query to a recommendation for leadership.
   pillars:
     - name: Diagnose
       text: Clean, model and visualize data to find where value is created and lost.
@@ -98,15 +97,17 @@ experience:
 
 education:
   - school: Rennes School of Business
+    logo: assets/img/logo-rennes.png
     place: Rennes, France
     degree: MSc in Data & Business Analytics
     dates: Sep 2026 – Apr 2027
     note: Academic partnership with Tecnológico de Monterrey.
   - school: Tecnológico de Monterrey
+    logo: assets/img/logo-tec.png
     place: Mexico City, Campus Santa Fe
     degree: B.Sc. in Industrial and Systems Engineering
     dates: Aug 2023 – Apr 2027
-    note: "Relevant coursework: Statistical Data Analysis, Intermediate Mathematical Modeling, Data Visualization for Decision-Making, Organizational Process Optimization."
+    note: "Coursework: statistical analysis, mathematical modeling, data visualization and process optimization."
 
 projects:
   - id: ecommerce          # debe coincidir con el archivo content/projects/ecommerce.yml
