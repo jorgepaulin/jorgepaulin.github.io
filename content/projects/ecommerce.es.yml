@@ -1,0 +1,143 @@
+# TRADUCCIÓN AL ESPAÑOL de ecommerce.yml. Solo texto: links e imágenes se toman de allá.
+# Mantén el mismo orden y número de elementos en cada lista.
+
+title: "Analítica de e-commerce: del diagnóstico a las decisiones"
+subtitle: >-
+  Una solución completa de analítica para una tienda en línea, construida con 100,000 pedidos reales de Olist,
+  un marketplace brasileño que conecta a pequeños comercios con las tiendas en línea más grandes del país.
+facts:
+  - label: Datos
+    value: 99,441 pedidos · 8 tablas · 2016–2018
+  - label: Alcance
+    value: De principio a fin, de los datos crudos a las recomendaciones
+  - label: Herramientas
+links:
+  - label: Dashboard interactivo
+  - label: Código en GitHub
+
+highlights:
+  - label: de los pedidos con retraso recibe 1 o 2 estrellas, contra 9.5% de los que llegan a tiempo
+  - label: más malas reseñas detectadas al revisar el 10% de pedidos con mayor riesgo
+  - label: de margen esperado con el mismo presupuesto de compra
+
+deliverables:
+  - name: Dashboard interactivo
+    kind: Tableau Public · 4 vistas · en inglés
+    text: Resumen ejecutivo, productos, clientes y entregas, con filtros por fecha, categoría y estado.
+    action: Abrir dashboard
+  - name: Presentación de hallazgos
+    kind: PDF · 12 láminas · en inglés
+    text: La historia completa en 12 láminas, de la pregunta de negocio a cuatro recomendaciones.
+    action: Ver presentación
+  - name: Código y notebooks
+    kind: GitHub · Python y SQL · en inglés
+    text: Seis notebooks, el modelo de datos en SQL y el código de pronóstico y optimización, listos para reproducir.
+    action: Ver código
+
+question:
+  quote: >-
+    «Vendo en línea, pero no sé qué productos me dejan de verdad, cuánto voy a vender el próximo mes ni cuánto
+    inventario comprar sin quedarme corto ni inmovilizar mi dinero».
+  text: >-
+    Es la pregunta que se hace casi toda tienda en línea. La respondí en tres pasos, y cada uno alimenta al
+    siguiente: entender qué pasó, anticipar qué va a pasar y decidir qué hacer.
+
+parts:
+  - name: Diagnóstico
+    question: ¿Dónde se generan los ingresos y dónde se pierden?
+    goal: >-
+      Convertir ocho tablas crudas y desordenadas en una sola fuente confiable, y encontrar qué impulsa las ventas,
+      los retrasos y la insatisfacción de los clientes.
+    did:
+      - "Audité la calidad de los datos y escribí **10 reglas de limpieza documentadas** (duplicados, fechas faltantes, pedidos sin artículos, pedidos con varios pagos)."
+      - "Construí un **modelo estrella** en SQL: una tabla de pedidos y otra de artículos, rodeadas de clientes, productos, vendedores y fechas."
+      - "Segmenté a 96,096 clientes con un **análisis RFM** (recencia, frecuencia y valor monetario)."
+      - "Diseñé un **dashboard de 4 vistas en Tableau**: resumen ejecutivo, productos, clientes y entregas."
+    findings:
+      - "**Los retrasos destruyen las calificaciones:** 63% de los pedidos tardíos recibe 1 o 2 estrellas, contra 9.5% de los entregados a tiempo."
+      - "**Casi nadie regresa:** solo 3.1% de los clientes compró más de una vez, así que el crecimiento depende de la adquisición."
+      - "**Las ventas están concentradas:** 18 de 74 categorías generan 80% de los ingresos, y São Paulo por sí solo genera 38%."
+      - "**El Black Friday de 2017** trajo 63% más pedidos que octubre, un pico para el que la cadena de suministro debe prepararse."
+    visual:
+      images:
+        - caption: Resumen ejecutivo
+        - caption: Productos
+        - caption: Clientes
+        - caption: Entregas y satisfacción
+    notebooks:
+      - label: Auditoría de calidad de datos
+      - label: ETL y modelo de datos
+      - label: Análisis exploratorio y RFM
+
+  - name: Predicción
+    question: ¿Cuánto vamos a vender y qué pedidos saldrán mal?
+    goal: >-
+      Pronosticar la demanda semanal de las 10 categorías más grandes y señalar los pedidos que probablemente
+      recibirán una mala reseña antes de que el cliente la escriba.
+    did:
+      - "Comparé **5 modelos de pronóstico** (promedio de 4 semanas, Holt-Winters, SARIMA, Prophet con días festivos, LightGBM) con validación móvil: 3 rondas de 8 semanas cada una."
+      - "Comparé **5 clasificadores** (regresión logística, KNN, árbol de decisión, random forest, XGBoost) entrenados con pedidos pasados y probados con pedidos posteriores, como en el uso real."
+      - "Expliqué las predicciones con **valores SHAP** y un árbol de decisión fácil de leer."
+    bars:
+      title: Error de pronóstico por modelo (WAPE, menos es mejor)
+      items:
+        - label: SARIMA
+        - label: Promedio 4 sem.
+        - label: LightGBM
+        - label: Holt-Winters
+        - label: Prophet
+    findings:
+      - "**Lo simple puede bastar:** SARIMA gana con 24% de error, pero un promedio de 4 semanas es casi igual de bueno. Con menos de dos años de historia, la complejidad aporta poco, un mensaje útil para un negocio pequeño."
+      - "**Las malas reseñas se pueden predecir:** el random forest ordena los pedidos por riesgo. Revisar el 10% más riesgoso detecta 38% de todas las malas reseñas, 3.8 veces mejor que revisar al azar."
+      - "**El retraso es el factor principal:** la primera división del árbol es si el pedido llega más de 1.5 días tarde."
+    visual:
+      caption: "Salud y belleza: unidades semanales reales y pronóstico a 8 semanas con su rango de 80%."
+    notebooks:
+      - label: Pronóstico de demanda
+      - label: Clasificador de malas reseñas
+
+  - name: Optimización
+    question: ¿Cuánto inventario comprar y a dónde debe ir el dinero?
+    goal: >-
+      Usar el pronóstico y su incertidumbre para definir una política de inventario por categoría, y repartir un
+      presupuesto mensual y una bodega limitados para ganar el mayor margen.
+    did:
+      - "**Simulación Monte Carlo:** probé 100 políticas de reorden por categoría, cada una en 1,000 años simulados de demanda, y las comparé con la fórmula de libro y con una regla práctica común."
+      - "**Programa lineal estocástico:** decidí cuántas unidades comprar por categoría con un presupuesto de 250,000 BRL y 30 m³ de espacio, en 300 escenarios de demanda."
+      - "**Análisis de sensibilidad:** cambié presupuesto, espacio, márgenes y demanda en ±25% para probar qué tan robusto es el plan."
+    tools: [Python, NumPy, SciPy (HiGHS), Monte Carlo, Programación lineal]
+    bars:
+      title: Parte de la demanda del próximo mes que compra el plan óptimo
+      items:
+        - label: Relojes y regalos
+        - label: Salud y belleza
+        - label: Cama, baño y mesa
+        - label: Art. del hogar
+        - label: Deportes y ocio
+        - label: Muebles y deco.
+        - label: Autos
+        - label: Computadoras
+        - label: Telefonía
+        - label: Jardinería
+    findings:
+      - "**Mismo dinero, más margen:** el plan optimizado gana 11.6% más margen esperado que repartir el presupuesto en proporción a las ventas."
+      - "**Qué dejar primero:** las categorías de bajo margen (computadoras, telefonía) y las voluminosas (jardinería). Las de alto margen siempre se surten por completo."
+      - "**Quedarse sin inventario cuesta más que tenerlo:** con márgenes de 25 a 50%, la mejor política atiende cerca de 99.8% de la demanda. Pedir sin inventario de seguridad, algo común en negocios pequeños, deja ir 1.5% del margen anual."
+      - "**Dónde invertir:** cada BRL adicional de presupuesto devuelve unos 0.37 BRL de margen al mes. El presupuesto es la restricción principal, por delante del espacio."
+    visual:
+      caption: "Computadoras y accesorios: más inventario de seguridad conviene hasta atender cerca de 99.7% de la demanda; después solo inmoviliza dinero."
+    notebooks:
+      - label: Optimización de inventario y presupuesto
+
+takeaways:
+  title: Qué debería hacer el negocio
+  items:
+    - "**Arreglar primero las entregas.** Los retrasos son la causa principal de las malas reseñas, sobre todo en el Nordeste. Ahí hay que priorizar las paqueterías y las fechas prometidas."
+    - "**Actuar antes de la reseña.** Usar el puntaje de riesgo para contactar de forma proactiva al 10% de pedidos más riesgosos."
+    - "**Mantener simple el pronóstico.** Actualizarlo cada semana e invertir en más historia antes que en modelos más complejos."
+    - "**Comprar con un modelo, no por costumbre.** Asignar el presupuesto según el margen por BRL y por m³, y buscar cerca de 99% de servicio en las categorías de alto margen."
+
+assumptions: >-
+  El conjunto de datos no incluye costos ni inventario. Los márgenes (25 a 50% por categoría), el costo de mantener
+  inventario (22% al año), el costo por pedido (150 BRL) y el tiempo de entrega (2 semanas) son supuestos
+  explícitos, probados con un análisis de sensibilidad.

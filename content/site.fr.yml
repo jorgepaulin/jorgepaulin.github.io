@@ -1,0 +1,106 @@
+# ─────────────────────────────────────────────────────────────
+#  TRADUCCIÓN AL FRANCÉS de content/site.yml
+#  Aquí solo va el texto traducido. La foto, los links, el CV y las imágenes
+#  se toman de site.yml, así que se cambian una sola vez, allá.
+#  Las listas deben tener el mismo número de elementos y el mismo orden que en site.yml.
+#  Si no coinciden, esa parte se muestra en inglés.
+# ─────────────────────────────────────────────────────────────
+
+role: Analytique stratégique
+greeting: Bonjour, je suis Jorge.
+headline: Je transforme les données en décisions business.
+summary: >-
+  Ingénieur en génie industriel et systèmes, spécialisé en data et business analytics. Je **diagnostique** la
+  performance avec des tableaux de bord et l’analyse descriptive, je **prédis** la suite grâce à la data science
+  et j’**optimise** les décisions de coût et de profit avec des modèles mathématiques.
+location: Basé en France · Mobile géographiquement
+availability: Autorisé à travailler en France
+stats:
+  - value: +40 %
+    label: de ROI sur les marchés matures chez DiDi
+  - value: −30 %
+    label: de coût d’acquisition client
+  - value: 100 K
+    label: commandes modélisées de bout en bout
+  - label: "langues : espagnol, anglais, français"
+
+about:
+  intro: >-
+    J’aime les problèmes dont la réponse change ce qu’une entreprise fait le lundi matin. Le growth analytics,
+    la BI et la finance d’entreprise m’ont appris à passer d’une requête SQL à une recommandation pour la direction.
+  pillars:
+    - name: Diagnostic
+      text: Nettoyer, modéliser et visualiser les données pour voir où la valeur se crée et où elle se perd.
+    - name: Prédiction
+      text: Prévoir la demande et anticiper les risques avec des modèles statistiques et de machine learning.
+      tools: [Python, scikit-learn, Séries temporelles, XGBoost]
+    - name: Optimisation
+      text: Transformer les prévisions en décisions grâce à la simulation et à la programmation linéaire.
+      tools: [Monte-Carlo, Programmation linéaire, Excel]
+
+skills:
+  - group: Programmation
+    items: [Python, SQL, Data science et ML]
+  - group: Logiciels
+  - group: Langues
+    items: [Espagnol (natif), Anglais (natif), Français (intermédiaire)]
+
+experience:
+  - about: Leader technologique mondial de la mobilité, de la fintech et de la livraison de repas
+    role: Stagiaire Growth
+    dates: oct. 2025 – août 2026
+    metrics:
+      - value: +40 %
+        label: de ROI sur les marchés matures
+      - value: −30 %
+        label: de coût d’acquisition client
+    points:
+      - "**Ciblage dynamique du churn :** création d’un modèle de segmentation comportementale fondé sur la fréquence d’usage individuelle (SQL, Python), qui a remplacé une règle fixe de 28 jours et mis fin aux dépenses sur les utilisateurs qui reviennent d’eux-mêmes."
+      - "**Optimisation de l’investissement :** mise en évidence d’une relation non linéaire entre l’investissement et les nouveaux utilisateurs, et proposition d’une réallocation qui a augmenté le ROI de 40 % sur les marchés matures et réduit le CAC de 30 %."
+      - "**Tests A/B :** conception d’expériences sur l’élasticité des incitations pour trouver le meilleur équilibre entre CAC incrémental et volume, avec des recommandations adaptées aux villes matures et à celles en forte croissance."
+  - about: Communauté dédiée à l’entrepreneuriat à fort impact et au capital-risque
+    role: Stagiaire Data (temps partiel)
+    dates: oct. 2025 – août 2026
+    metrics:
+      - label: de reporting manuel économisées par semaine
+    points:
+      - "**BI de bout en bout :** conception et déploiement d’un tableau de bord Looker de 4 pages sur BigQuery, qui consolide Instagram, YouTube, Google Analytics et Meta pour suivre l’impact de la marque sur l’ensemble du portefeuille."
+      - "**Outils d’analyse sous Excel :** création d’outils sur mesure pour nettoyer et traiter des jeux de données complexes, avec un reporting plus rapide et plus précis."
+      - "**Validation des données :** recoupement des données internes et externes de chaque source, jusqu’à 100 % de cohérence avant le rapport final."
+  - about: Cabinet de gestion d’entreprise et d’administration stratégique
+    role: Stagiaire analyste financier
+    dates: juil. 2024 – juil. 2025
+    metrics:
+      - label: entreprises dont la trésorerie est analysée chaque mois
+      - value: 66 M MXN
+        label: d’obligations de crédit modélisées
+    points:
+      - "**Analyse de trésorerie :** suivi mensuel des flux de trésorerie de 9 entreprises à forte liquidité pour repérer les excédents et les déficits récurrents."
+      - "**Modélisation financière :** étude de la faisabilité d’emprunts et de stratégies de paiement de l’impôt au regard de la trésorerie prévisionnelle, et coordination de la répartition de la dette entre sociétés (un solde de 10 M MXN pour 66 M MXN d’obligations de crédit)."
+      - "**Reporting :** production de rapports financiers et de tableaux de bord, et présentation de scénarios aux dirigeants pour appuyer les décisions stratégiques."
+
+education:
+  - place: Rennes, France
+    degree: MSc in Data & Business Analytics
+    dates: sept. 2026 – avr. 2027
+    note: Partenariat académique avec le Tecnológico de Monterrey.
+  - place: Mexico, Campus Santa Fe
+    degree: Diplôme d’ingénieur (B.Sc.) en génie industriel et systèmes
+    dates: août 2023 – avr. 2027
+    note: "Cours : analyse statistique, modélisation mathématique, visualisation de données et optimisation des processus."
+
+projects:
+  - title: "Analytique e-commerce : du diagnostic aux décisions"
+    summary: >-
+      100 000 commandes réelles d’une place de marché brésilienne. Une solution analytique complète pour un
+      e-commerçant, du nettoyage des données au choix des quantités à acheter.
+    tags: [Diagnostic, Prédiction, Optimisation]
+    result: +11,6 % de marge attendue avec le même budget
+
+contact:
+  title: Travaillons ensemble
+  text: >-
+    Ouvert aux postes en analytics dans des entreprises dynamiques et guidées par les données, et aux projets avec
+    des entreprises qui veulent prendre de meilleures décisions grâce aux leurs.
+
+interests: voyages, sports de combat, philosophie et psychologie, échecs.
