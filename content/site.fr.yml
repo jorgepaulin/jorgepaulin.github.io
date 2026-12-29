@@ -6,22 +6,22 @@
 #  Si no coinciden, esa parte se muestra en inglés.
 # ─────────────────────────────────────────────────────────────
 
-role: Analytique stratégique
+role: Analyse stratégique des données
 greeting: Bonjour, je suis Jorge.
 headline: Je transforme les données en décisions business.
 summary: >-
-  Ingénieur en génie industriel et systèmes, spécialisé en data et business analytics. Je **diagnostique** la
+  Ingénieur industriel et systèmes, spécialisé en data et business analytics. Je **diagnostique** la
   performance avec des tableaux de bord et l’analyse descriptive, je **prédis** la suite grâce à la data science
-  et j’**optimise** les décisions de coût et de profit avec des modèles mathématiques.
+  et j’**optimise** les décisions de rentabilité et de coûts avec des modèles mathématiques.
 location: Basé en France · Mobile géographiquement
 availability: Autorisé à travailler en France
 stats:
   - value: +40 %
-    label: de ROI sur les marchés matures chez DiDi
+    label: ROI sur les marchés matures chez DiDi
   - value: −30 %
-    label: de coût d’acquisition client
+    label: coût d’acquisition client
   - value: 100 K
-    label: commandes modélisées de bout en bout
+    label: commandes analysées de bout en bout
   - label: "langues : espagnol, anglais, français"
 
 about:
@@ -51,11 +51,11 @@ experience:
     dates: oct. 2025 – août 2026
     metrics:
       - value: +40 %
-        label: de ROI sur les marchés matures
+        label: ROI sur les marchés matures
       - value: −30 %
-        label: de coût d’acquisition client
+        label: coût d’acquisition client
     points:
-      - "**Ciblage dynamique du churn :** création d’un modèle de segmentation comportementale fondé sur la fréquence d’usage individuelle (SQL, Python), qui a remplacé une règle fixe de 28 jours et mis fin aux dépenses sur les utilisateurs qui reviennent d’eux-mêmes."
+      - "**Ciblage dynamique du churn :** création d’un modèle de segmentation comportementale fondé sur la fréquence d’usage individuelle (SQL, Python), qui a remplacé une règle fixe de churn à 28 jours et mis fin aux dépenses sur les utilisateurs qui reviennent d’eux-mêmes."
       - "**Optimisation de l’investissement :** mise en évidence d’une relation non linéaire entre l’investissement et les nouveaux utilisateurs, et proposition d’une réallocation qui a augmenté le ROI de 40 % sur les marchés matures et réduit le CAC de 30 %."
       - "**Tests A/B :** conception d’expériences sur l’élasticité des incitations pour trouver le meilleur équilibre entre CAC incrémental et volume, avec des recommandations adaptées aux villes matures et à celles en forte croissance."
   - about: Communauté dédiée à l’entrepreneuriat à fort impact et au capital-risque
@@ -76,7 +76,7 @@ experience:
         label: d’obligations de crédit modélisées
     points:
       - "**Analyse de trésorerie :** suivi mensuel des flux de trésorerie de 9 entreprises à forte liquidité pour repérer les excédents et les déficits récurrents."
-      - "**Modélisation financière :** étude de la faisabilité d’emprunts et de stratégies de paiement de l’impôt au regard de la trésorerie prévisionnelle, et coordination de la répartition de la dette entre sociétés (un solde de 10 M MXN pour 66 M MXN d’obligations de crédit)."
+      - "**Modélisation financière :** étude de la faisabilité d’emprunts et de stratégies de paiement des impôts au regard de la trésorerie prévisionnelle, et coordination de la répartition de la dette entre sociétés (un solde de 10 M MXN pour 66 M MXN d’obligations de crédit)."
       - "**Reporting :** production de rapports financiers et de tableaux de bord, et présentation de scénarios aux dirigeants pour appuyer les décisions stratégiques."
 
 education:
@@ -85,22 +85,22 @@ education:
     dates: sept. 2026 – avr. 2027
     note: Partenariat académique avec le Tecnológico de Monterrey.
   - place: Mexico, Campus Santa Fe
-    degree: Diplôme d’ingénieur (B.Sc.) en génie industriel et systèmes
+    degree: Bachelor (B.Sc.) en génie industriel et systèmes
     dates: août 2023 – avr. 2027
-    note: "Cours : analyse statistique, modélisation mathématique, visualisation de données et optimisation des processus."
+    note: "Principaux cours : analyse statistique, modélisation mathématique, visualisation de données et optimisation des processus."
 
 projects:
-  - title: "Analytique e-commerce : du diagnostic aux décisions"
+  - title: "Analyse e-commerce : du diagnostic aux décisions"
     summary: >-
-      100 000 commandes réelles d’une place de marché brésilienne. Une solution analytique complète pour un
+      100 000 commandes réelles d’une place de marché brésilienne. Une solution complète d’analyse de données pour un
       e-commerçant, du nettoyage des données au choix des quantités à acheter.
     tags: [Diagnostic, Prédiction, Optimisation]
-    result: +11,6 % de marge attendue avec le même budget
+    result: +11,6 % marge attendue avec le même budget
 
 contact:
   title: Travaillons ensemble
   text: >-
-    Ouvert aux postes en analytics dans des entreprises dynamiques et guidées par les données, et aux projets avec
+    Ouvert aux postes en data et analytics dans des entreprises dynamiques et guidées par les données, et aux projets avec
     des entreprises qui veulent prendre de meilleures décisions grâce aux leurs.
 
-interests: voyages, sports de combat, philosophie et psychologie, échecs.
+interests: voyages, sports de contact, philosophie et psychologie, échecs.

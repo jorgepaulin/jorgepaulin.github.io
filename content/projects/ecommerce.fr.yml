@@ -1,9 +1,9 @@
 # TRADUCCIÓN AL FRANCÉS de ecommerce.yml. Solo texto: links e imágenes se toman de allá.
 # Mantén el mismo orden y número de elementos en cada lista.
 
-title: "Analytique e-commerce : du diagnostic aux décisions"
+title: "Analyse e-commerce : du diagnostic aux décisions"
 subtitle: >-
-  Une solution analytique complète pour un e-commerçant, construite sur 100 000 commandes réelles d’Olist, une place
+  Une solution complète d’analyse de données pour un e-commerçant, construite sur 100 000 commandes réelles d’Olist, une place
   de marché brésilienne qui relie les petits commerçants aux plus grandes boutiques en ligne du pays.
 facts:
   - label: Données
@@ -19,15 +19,15 @@ highlights:
   - value: 63 %
     label: des commandes en retard reçoivent 1 ou 2 étoiles, contre 9,5 % des commandes à l’heure
   - value: 3,8×
-    label: plus de mauvais avis détectés en vérifiant les 10 % de commandes les plus à risque
+    label: mauvais avis détectés en vérifiant les 10 % de commandes les plus à risque, par rapport au hasard
   - value: +11,6 %
-    label: de marge attendue avec le même budget d’achat
+    label: marge attendue avec le même budget d’achat
 
 deliverables:
   - name: Tableau de bord interactif
     kind: Tableau Public · 4 vues · en anglais
     text: Synthèse, produits, clients et livraison, avec des filtres par date, catégorie et État.
-    action: Ouvrir le tableau
+    action: Ouvrir le tableau de bord
   - name: Présentation des résultats
     kind: PDF · 12 diapositives · en anglais
     text: Toute l’histoire en 12 diapositives, de la question métier à quatre recommandations.
@@ -78,7 +78,7 @@ parts:
       Prévoir la demande hebdomadaire des 10 plus grandes catégories, et signaler les commandes susceptibles de
       recevoir un mauvais avis avant que le client ne l’écrive.
     did:
-      - "Comparaison de **5 modèles de prévision** (moyenne sur 4 semaines, Holt-Winters, SARIMA, Prophet avec jours fériés, LightGBM) par validation glissante : 3 séries de 8 semaines."
+      - "Comparaison de **5 modèles de prévision** (moyenne sur 4 semaines, Holt-Winters, SARIMA, Prophet avec jours fériés, LightGBM) par backtesting glissant : 3 séries de 8 semaines."
       - "Comparaison de **5 classifieurs** (régression logistique, KNN, arbre de décision, random forest, XGBoost) entraînés sur les commandes passées et testés sur les suivantes, comme en usage réel."
       - "Explication des prédictions avec les **valeurs SHAP** et un arbre de décision lisible."
     bars:
@@ -93,7 +93,7 @@ parts:
     findings:
       - "**La simplicité peut suffire :** SARIMA l’emporte avec 24 % d’erreur, mais une simple moyenne sur 4 semaines fait presque aussi bien. Avec moins de deux ans d’historique, la complexité apporte peu, un message utile pour une petite entreprise."
       - "**Les mauvais avis sont prévisibles :** le random forest classe les commandes par risque. Vérifier les 10 % les plus risquées détecte 38 % de tous les mauvais avis, 3,8 fois mieux qu’une vérification au hasard."
-      - "**Le retard est le facteur principal :** la première division de l’arbre est de savoir si la commande arrive avec plus de 1,5 jour de retard."
+      - "**Le retard est le facteur principal :** la première question de l’arbre est de savoir si la commande arrive avec plus de 1,5 jour de retard."
     visual:
       caption: "Santé et beauté : unités hebdomadaires réelles et prévision à 8 semaines avec son intervalle à 80 %."
     notebooks:
@@ -111,7 +111,7 @@ parts:
       - "**Analyse de sensibilité :** variation du budget, de l’espace, des marges et de la demande de ±25 % pour tester la robustesse du plan."
     tools: [Python, NumPy, SciPy (HiGHS), Monte-Carlo, Programmation linéaire]
     bars:
-      title: Part de la demande du mois prochain achetée par le plan optimal
+      title: Part de la demande du mois prochain couverte par le plan optimal
       unit: " %"
       items:
         - label: Montres, cadeaux
@@ -121,16 +121,16 @@ parts:
         - label: Sports et loisirs
         - label: Meubles et déco
         - label: Auto
-        - label: Ordinateurs
+        - label: Informatique
         - label: Téléphonie
         - label: Jardinage
     findings:
       - "**Même budget, plus de marge :** le plan optimisé rapporte 11,6 % de marge attendue de plus qu’une répartition du budget proportionnelle aux ventes."
-      - "**Que sacrifier en premier :** les catégories à faible marge (ordinateurs, téléphonie) et les plus volumineuses (jardinage). Les catégories à forte marge sont toujours entièrement approvisionnées."
+      - "**Que sacrifier en premier :** les catégories à faible marge (informatique, téléphonie) et les plus volumineuses (jardinage). Les catégories à forte marge sont toujours entièrement approvisionnées."
       - "**La rupture coûte plus cher que le stock :** avec des marges de 25 à 50 %, la meilleure politique satisfait environ 99,8 % de la demande. Commander sans stock de sécurité, pratique courante dans les petites entreprises, fait perdre 1,5 % de la marge annuelle."
       - "**Où investir :** chaque BRL de budget supplémentaire rapporte environ 0,37 BRL de marge par mois. Le budget est la contrainte principale, devant l’espace."
     visual:
-      caption: "Ordinateurs et accessoires : augmenter le stock de sécurité est rentable jusqu’à environ 99,7 % de demande satisfaite ; au-delà, cela ne fait qu’immobiliser de la trésorerie."
+      caption: "Informatique et accessoires : augmenter le stock de sécurité est rentable jusqu’à environ 99,7 % de demande satisfaite ; au-delà, cela ne fait qu’immobiliser de la trésorerie."
     notebooks:
       - label: Optimisation du stock et du budget
 
@@ -140,9 +140,9 @@ takeaways:
     - "**Régler d’abord la livraison.** Les retards sont la première cause de mauvais avis, surtout dans le Nordeste. C’est là qu’il faut agir en priorité sur les transporteurs et les dates promises."
     - "**Agir avant l’avis.** Utiliser le score de risque pour contacter de manière proactive les 10 % de commandes les plus risquées."
     - "**Garder une prévision simple.** L’actualiser chaque semaine, et investir dans davantage d’historique avant des modèles plus complexes."
-    - "**Acheter avec un modèle, pas par habitude.** Répartir le budget d’achat selon la marge par BRL et par m³, et viser environ 99 % de service dans les catégories à forte marge."
+    - "**Acheter avec un modèle, pas par habitude.** Répartir le budget d’achat selon la marge par BRL et par m³, et viser un taux de service d’environ 99 % dans les catégories à forte marge."
 
 assumptions: >-
   Le jeu de données ne contient ni coûts ni stocks. Les marges (25 à 50 % selon la catégorie), le coût de possession
-  (22 % par an), le coût de commande (150 BRL) et le délai de livraison (2 semaines) sont des hypothèses explicites,
+  (22 % par an), le coût de passation de commande (150 BRL) et le délai d’approvisionnement (2 semaines) sont des hypothèses explicites,
   testées par une analyse de sensibilité.

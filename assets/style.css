@@ -68,12 +68,14 @@ p{margin:0 0 1em}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:1px;box-shadow:0 0 0 4px rgba(35,80,224,.18);animation:pulse 2.4s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(35,80,224,0)}}
 .stage{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:end}
-.hero h1{font-size:clamp(58px,9.6vw,148px);letter-spacing:-.055em;line-height:.9;padding:clamp(36px,5vw,72px) 0 0;position:relative;z-index:2}
+.say{container-type:inline-size}
+.hero h1{font-size:min(clamp(58px,9.6vw,148px),calc(100cqi/(var(--chars,10)*.38)));letter-spacing:-.055em;line-height:.9;padding:clamp(36px,5vw,72px) 0 0;position:relative;z-index:2}
 .hero h1 span{display:block;white-space:nowrap}
 .hero h1 em{font-style:normal;color:var(--acc)}
-.hero .intro{position:relative;z-index:2;display:grid;gap:24px;max-width:540px;padding:clamp(28px,3vw,40px) 0 clamp(40px,5vw,64px)}
-.hero .intro .hl1{color:var(--ink);font-family:var(--f-d);font-size:clamp(24px,2.4vw,32px);letter-spacing:-.03em;line-height:1.15;margin:0}
-.hero .intro p{font-size:17.5px;color:var(--muted);margin:0}
+.hero .intro{position:relative;z-index:2;display:grid;gap:24px;padding:clamp(28px,3vw,40px) 0 clamp(40px,5vw,64px)}
+.hero .intro .hl1{color:var(--ink);font-family:var(--f-d);font-size:clamp(24px,2.2vw,30px);letter-spacing:-.03em;line-height:1.15;margin:0}
+.hero .intro p{font-size:17.5px;color:var(--muted);margin:0;max-width:min(540px,100% - 28px)}
+.hero .intro p.hl1{max-width:none;font-size:clamp(24px,2.2vw,30px);color:var(--ink)}
 .hero .intro strong{color:var(--ink)}
 .portrait{position:relative;align-self:center;display:grid;place-items:center;padding:40px 0}
 .portrait img,.portrait .initials{position:relative;z-index:1;width:min(100%,440px);aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 40px 80px -40px rgba(12,12,12,.55)}
@@ -147,7 +149,8 @@ p{margin:0 0 1em}
 .proj .go{margin-top:auto;align-self:flex-start;background:#fff;color:var(--ink);border-color:#fff}
 
 /* contact */
-.contact h2{font-size:clamp(56px,10vw,150px);letter-spacing:-.055em;line-height:.9}
+.contact .wrap{container-type:inline-size}
+.contact h2{font-size:clamp(56px,min(10vw,calc(100cqi/(var(--chars,19)*.41))),150px);letter-spacing:-.055em;line-height:.9}
 .contact h2 em{font-style:normal;color:var(--acc)}
 .contact .lead{font-size:19px;color:#c9c9c1;max-width:48ch;margin:28px 0 0}
 .mail{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:56px;padding-top:28px;border-top:1px solid rgba(255,255,255,.16)}
@@ -239,6 +242,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .loading{padding:30vh 0;text-align:center;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
+/* side by side: the headline always takes the same height, so the photo stays put when the language changes */
+@media (min-width:981px){
+  .hero h1{min-height:calc(clamp(36px,5vw,72px) + 1.8*clamp(58px,9.6vw,148px));align-content:end}
+}
 @media (max-width:980px){
   .nav .menu li:not(.home,.contact-link){display:none}
   .nav .menu{align-items:center;gap:6px}
