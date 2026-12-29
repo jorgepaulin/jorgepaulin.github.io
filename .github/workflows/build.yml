@@ -27,7 +27,7 @@ jobs:
         run: node tools/build.js
       - name: Save the updated pages
         run: |
-          git add -A index.html sitemap.xml robots.txt ./*.html
+          git add -A sitemap.xml robots.txt ./*.html es fr
           if git diff --cached --quiet; then
             echo "Pages already up to date."
           else

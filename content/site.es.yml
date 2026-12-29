@@ -1,0 +1,101 @@
+# ─────────────────────────────────────────────────────────────
+#  TRADUCCIÓN AL ESPAÑOL de content/site.yml
+#  Aquí solo va el texto traducido. La foto, los links, el CV y las imágenes
+#  se toman de site.yml, así que se cambian una sola vez, allá.
+#  Las listas deben tener el mismo número de elementos y el mismo orden que en site.yml.
+#  Si no coinciden, esa parte se muestra en inglés.
+# ─────────────────────────────────────────────────────────────
+
+role: Analítica estratégica
+greeting: Hola, soy Jorge.
+headline: Convierto datos en decisiones de negocio.
+summary: >-
+  Ingeniero Industrial y de Sistemas especializado en datos y analítica de negocios. **Diagnostico** el
+  desempeño con dashboards y analítica descriptiva, **predigo** lo que viene con ciencia de datos y
+  **optimizo** decisiones de costo y utilidad con modelos matemáticos.
+location: Vivo en Francia · Abierto a reubicarme
+availability: Con permiso de trabajo en Francia
+stats:
+  - label: de ROI en mercados maduros en DiDi
+  - label: en costo de adquisición de clientes
+  - label: pedidos modelados de principio a fin
+  - label: "idiomas: español, inglés y francés"
+
+about:
+  intro: >-
+    Me gustan los problemas cuya respuesta cambia lo que una empresa hace el lunes por la mañana. La analítica
+    de growth, el BI y las finanzas corporativas me enseñaron a pasar de una consulta en SQL a una recomendación
+    para la dirección.
+  pillars:
+    - name: Diagnóstico
+      text: Limpio, modelo y visualizo los datos para encontrar dónde se crea y dónde se pierde valor.
+    - name: Predicción
+      text: Pronostico la demanda y anticipo riesgos con modelos estadísticos y de machine learning.
+      tools: [Python, scikit-learn, Series de tiempo, XGBoost]
+    - name: Optimización
+      text: Convierto los pronósticos en decisiones con simulación y programación lineal.
+      tools: [Monte Carlo, Programación lineal, Excel]
+
+skills:
+  - group: Programación
+    items: [Python, SQL, Ciencia de datos y ML]
+  - group: Software
+  - group: Idiomas
+    items: [Español (nativo), Inglés (nativo), Francés (intermedio)]
+
+experience:
+  - about: Líder tecnológico global en movilidad, fintech y entrega de comida
+    role: Practicante de Growth
+    dates: oct 2025 – ago 2026
+    metrics:
+      - label: de ROI en mercados maduros
+      - label: en costo de adquisición de clientes
+    points:
+      - "**Segmentación dinámica de abandono:** construí un modelo de segmentación por comportamiento a partir de la frecuencia de uso individual (SQL, Python), que reemplazó una regla fija de 28 días y evitó gastar en usuarios que regresan por su cuenta."
+      - "**Optimización de la inversión:** encontré una relación no lineal entre la inversión y los usuarios nuevos, y propuse una reasignación que subió el ROI 40% en mercados maduros y redujo el CAC 30%."
+      - "**Pruebas A/B:** diseñé experimentos sobre la elasticidad de los incentivos para encontrar el punto óptimo entre CAC incremental y volumen, con recomendaciones a la medida de ciudades maduras y de crecimiento agresivo."
+  - about: Comunidad de emprendimiento de alto impacto y capital de riesgo
+    role: Practicante de Datos (medio tiempo)
+    dates: oct 2025 – ago 2026
+    metrics:
+      - label: de reportes manuales ahorradas por semana
+    points:
+      - "**BI de principio a fin:** construí e implementé un dashboard de 4 páginas en Looker sobre BigQuery que consolida Instagram, YouTube, Google Analytics y Meta para medir el impacto de marca en todo el portafolio."
+      - "**Herramientas analíticas en Excel:** creé herramientas a la medida para limpiar y procesar conjuntos de datos complejos, lo que agilizó los reportes y mejoró su precisión."
+      - "**Validación de datos:** comparé registros internos y externos de todas las fuentes hasta llegar a 100% de consistencia antes del reporte final."
+  - about: Firma de gestión empresarial y administración estratégica
+    role: Practicante de Análisis Financiero
+    dates: jul 2024 – jul 2025
+    metrics:
+      - label: empresas con flujo de efectivo analizado cada mes
+      - label: en obligaciones de crédito modeladas
+    points:
+      - "**Análisis de flujo de efectivo:** di seguimiento mensual al flujo de 9 empresas de alta liquidez para detectar patrones de excedente y déficit."
+      - "**Modelado financiero:** modelé la viabilidad de préstamos y estrategias de pago de impuestos contra el flujo proyectado, y coordiné la asignación de deuda entre empresas (un saldo de $10M MXN frente a $66M MXN en obligaciones de crédito)."
+      - "**Reportes:** elaboré reportes financieros y dashboards, y expliqué escenarios a los líderes de la empresa para apoyar decisiones estratégicas."
+
+education:
+  - place: Rennes, Francia
+    degree: Maestría (MSc) en Data & Business Analytics
+    dates: sep 2026 – abr 2027
+    note: Convenio académico con el Tecnológico de Monterrey.
+  - place: Ciudad de México, Campus Santa Fe
+    degree: Ingeniería Industrial y de Sistemas
+    dates: ago 2023 – abr 2027
+    note: "Materias: análisis estadístico, modelación matemática, visualización de datos y optimización de procesos."
+
+projects:
+  - title: "Analítica de e-commerce: del diagnóstico a las decisiones"
+    summary: >-
+      100,000 pedidos reales de un marketplace brasileño. Una solución completa de analítica para una tienda en
+      línea, desde limpiar los datos hasta decidir cuánto inventario comprar.
+    tags: [Diagnóstico, Predicción, Optimización]
+    result: +11.6% de margen esperado con el mismo presupuesto
+
+contact:
+  title: Trabajemos juntos
+  text: >-
+    Busco puestos de analítica en empresas ágiles que deciden con datos, y proyectos con negocios que
+    quieran tomar mejores decisiones con los suyos.
+
+interests: viajar, deportes de contacto, filosofía y psicología, ajedrez.
