@@ -12,13 +12,13 @@ headline: Convierto datos en decisiones de negocio.
 summary: >-
   Ingeniero Industrial y de Sistemas especializado en datos y analítica de negocios. **Diagnostico** el
   desempeño con dashboards y analítica descriptiva, **predigo** lo que viene con ciencia de datos y
-  **optimizo** decisiones de costo y utilidad con modelos matemáticos.
-location: Vivo en Francia · Abierto a reubicarme
-availability: Con permiso de trabajo en Francia
+  **optimizo** decisiones de rentabilidad y costos con modelos matemáticos.
+location: Radico en Francia · Disponible para reubicarme
+availability: Autorizado para trabajar en Francia
 stats:
-  - label: de ROI en mercados maduros en DiDi
-  - label: en costo de adquisición de clientes
-  - label: pedidos modelados de principio a fin
+  - label: ROI en mercados maduros en DiDi
+  - label: costo de adquisición de clientes
+  - label: pedidos analizados de principio a fin
   - label: "idiomas: español, inglés y francés"
 
 about:
@@ -48,12 +48,12 @@ experience:
     role: Practicante de Growth
     dates: oct 2025 – ago 2026
     metrics:
-      - label: de ROI en mercados maduros
-      - label: en costo de adquisición de clientes
+      - label: ROI en mercados maduros
+      - label: costo de adquisición de clientes
     points:
-      - "**Segmentación dinámica de abandono:** construí un modelo de segmentación por comportamiento a partir de la frecuencia de uso individual (SQL, Python), que reemplazó una regla fija de 28 días y evitó gastar en usuarios que regresan por su cuenta."
+      - "**Segmentación dinámica por abandono (churn):** construí un modelo de segmentación por comportamiento a partir de la frecuencia de uso individual (SQL, Python), que reemplazó una regla fija de abandono a 28 días y evitó gastar en usuarios que regresan por su cuenta."
       - "**Optimización de la inversión:** encontré una relación no lineal entre la inversión y los usuarios nuevos, y propuse una reasignación que subió el ROI 40% en mercados maduros y redujo el CAC 30%."
-      - "**Pruebas A/B:** diseñé experimentos sobre la elasticidad de los incentivos para encontrar el punto óptimo entre CAC incremental y volumen, con recomendaciones a la medida de ciudades maduras y de crecimiento agresivo."
+      - "**Pruebas A/B:** diseñé experimentos sobre la elasticidad de los incentivos para encontrar el punto óptimo entre CAC incremental y volumen, con recomendaciones a la medida de ciudades maduras y de crecimiento acelerado."
   - about: Comunidad de emprendimiento de alto impacto y capital de riesgo
     role: Practicante de Datos (medio tiempo)
     dates: oct 2025 – ago 2026
@@ -90,12 +90,12 @@ projects:
       100,000 pedidos reales de un marketplace brasileño. Una solución completa de analítica para una tienda en
       línea, desde limpiar los datos hasta decidir cuánto inventario comprar.
     tags: [Diagnóstico, Predicción, Optimización]
-    result: +11.6% de margen esperado con el mismo presupuesto
+    result: +11.6% margen esperado con el mismo presupuesto
 
 contact:
   title: Trabajemos juntos
   text: >-
-    Busco puestos de analítica en empresas ágiles que deciden con datos, y proyectos con negocios que
+    Abierto a puestos de analítica en empresas dinámicas que deciden con datos, y a proyectos con negocios que
     quieran tomar mejores decisiones con los suyos.
 
 interests: viajar, deportes de contacto, filosofía y psicología, ajedrez.

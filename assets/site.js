@@ -109,6 +109,8 @@ function greeting(g) {
   const tail = words.pop();
   return [...parts.map(p => `<span>${esc(p)},</span>`), `<span>${esc(words.join(' '))} <em>${esc(tail)}</em></span>`].join('');
 }
+// Length of the longest greeting line: the headline size adapts to it, so it never runs over the photo
+const longestLine = g => Math.max(...String(g).split(/,\s*/).map(l => l.length + 1));
 // "A: b" -> "A:" + accent "b"
 const escTitle = s => esc(s).replace(/e-commerce/gi, '<span class="nw">$&</span>'); // never split "e-commerce" in two lines
 const accentAfterColon = s => { const i = String(s).indexOf(':'); return i < 0 ? escTitle(s) : `${escTitle(s.slice(0, i + 1))} <em>${escTitle(s.slice(i + 1).trim())}</em>`; };
@@ -120,8 +122,8 @@ function homeHtml(d) {
   <header class="hero" id="top"><div class="wrap">
     <div class="meta rise"><span><span class="dot"></span><b>${esc(d.role)}</b></span><span>${esc(d.location)}</span>${d.availability ? `<span>${esc(d.availability)}</span>` : ''}</div>
     <div class="stage">
-      <div>
-        <h1 class="rise d1">${greeting(d.greeting || d.name)}</h1>
+      <div class="say">
+        <h1 class="rise d1" style="--chars:${longestLine(d.greeting || d.name)}">${greeting(d.greeting || d.name)}</h1>
         <div class="intro rise d2">
           <p class="hl1">${fmt(d.headline)}</p>
           <p>${fmt(d.summary)}</p>
@@ -169,7 +171,7 @@ function homeHtml(d) {
   </div></section>
 
   <section class="band dark ember contact" id="contact"><div class="wrap">
-    <h2>${accentAfterSpace(c.title)}</h2>
+    <h2 style="--chars:${String(c.title || '').length}">${accentAfterSpace(c.title)}</h2>
     <p class="lead">${fmt(c.text)}</p>
     ${c.email ? `<div class="mail"><a class="big" href="mailto:${esc(c.email)}">${esc(c.email)}</a><button type="button" id="copy" data-email="${esc(c.email)}">${t.copy}</button></div>` : ''}
     <div class="socials">${c.linkedin ? out(c.linkedin, 'LinkedIn') : ''}${c.github ? out(c.github, 'GitHub') : ''}${d.cv ? out(d.cv, 'CV') : ''}</div>
